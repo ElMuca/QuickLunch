@@ -1,0 +1,117 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickLunch | Menú del día</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <div class="brand">QuickLunch</div>
+        <div class="user">Trabajador · Demo</div>
+    </header>
+
+    <main class="container">
+
+        <h1>Menú del día</h1>
+        <p class="sub">
+            Revisa las opciones de almuerzo y selecciona tu pedido.
+        </p>
+
+        <div class="layout">
+
+            <!-- Almuerzos disponibles -->
+            <section class="panel">
+                <h2>Almuerzos disponibles</h2>
+
+                <!-- Almuerzo 1 -->
+                <div class="item">
+                    <div>
+                        <h3>Pollo al horno con arroz</h3>
+                        <p>Pollo acompañado de arroz y ensalada.</p>
+                        <span class="price">$4.500</span>
+                    </div>
+
+                    <button class="btn" onclick="elegir('Pollo al horno con arroz')">
+                        Elegir
+                    </button>
+                </div>
+
+                <!-- Almuerzo 2 -->
+                <div class="item">
+                    <div>
+                        <h3>Pastel de choclo</h3>
+                        <p>Porción individual con ensalada.</p>
+                        <span class="price">$4.800</span>
+                    </div>
+
+                    <button class="btn" onclick="elegir('Pastel de choclo')">
+                        Elegir
+                    </button>
+                </div>
+
+                <!-- Almuerzo 3 -->
+                <div class="item">
+                    <div>
+                        <h3>Ensalada vegetariana</h3>
+                        <p>Verduras frescas y legumbres.</p>
+                        <span class="price">$4.200</span>
+                    </div>
+
+                    <button class="btn" onclick="elegir('Ensalada vegetariana')">
+                        Elegir
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Resumen del pedido -->
+            <aside class="panel">
+                <h2>Mi pedido</h2>
+
+                <p class="summary">Almuerzo seleccionado</p>
+
+                <p class="selected" id="selected">
+                    Todavía no seleccionas un almuerzo.
+                </p>
+
+                <div class="notice">
+                    Los pedidos se reciben antes de las 11:00 y
+                    se pueden cancelar antes de las 10:30.
+                </div>
+
+                <!-- Botones -->
+                <div class="actions">
+
+                    <button class="btn" id="confirm" disabled onclick="confirmar()">
+                        Confirmar pedido
+                    </button>
+
+                    <button class="btn secondary" onclick="cancelar()">
+                        Cancelar
+                    </button>
+
+                </div>
+
+                <!-- Mensaje del sistema -->
+                <p id="message" class="small">
+                    Esta pantalla es una demostración visual;
+                    aún no guarda datos en Django.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
