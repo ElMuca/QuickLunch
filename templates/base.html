@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickLunch</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a class="marca" href="{% url 'menus' %}">QuickLunch</a>
+        {% if user.is_authenticated %}
+            <form class="sesion" method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="cerrar-sesion" type="submit">Cerrar sesión</button>
+            </form>
+        {% endif %}
+    </header>
+
+    <div class="principal">
+        {% if user.is_authenticated %}
+            {% with actual=request.resolver_match.url_name %}
+                <nav class="sidebar" aria-label="Navegación principal">
+                    <a href="{% url 'menus' %}" {% if actual == 'menus' or actual == 'menu_publicado' %}aria-current="page"{% endif %}>Menús publicados</a>
+                    <h2>Categorías</h2>
+                    <a href="{% url 'inicio' %}" {% if actual == 'inicio' %}aria-current="page"{% endif %}>Plato de entrada</a>
+                    <a href="{% url 'fondos' %}" {% if actual == 'fondos' %}aria-current="page"{% endif %}>Plato de fondo</a>
+                    <a href="{% url 'postres' %}" {% if actual == 'postres' %}aria-current="page"{% endif %}>Postre</a>
+                    <a href="{% url 'bebidas' %}" {% if actual == 'bebidas' %}aria-current="page"{% endif %}>Bebida</a>
+                    {% if perms.pedidos.view_producto or perms.pedidos.view_menu or perms.pedidos.view_historial %}
+                        <h2>Gestión</h2>
+                        {% if perms.pedidos.view_producto %}
+                            <a href="{% url 'productos' %}" {% if actual == 'productos' %}aria-current="page"{% endif %}>Productos</a>
+                        {% endif %}
+                        {% if perms.pedidos.view_menu %}
+                            <a href="{% url 'gestionar_menus' %}" {% if actual == 'gestionar_menus' %}aria-current="page"{% endif %}>Menús</a>
+                        {% endif %}
+                        {% if perms.pedidos.view_historial %}
+                            <a href="{% url 'historial' %}" {% if actual == 'historial' %}aria-current="page"{% endif %}>Historial</a>
+                        {% endif %}
+                    {% endif %}
+                </nav>
+            {% endwith %}
+        {% endif %}
+
+        <main class="contenido{% if not user.is_authenticated %} contenido-login{% endif %}">
+            {% if messages %}
+                <ul class="mensajes" aria-live="polite">
+                    {% for mensaje in messages %}
+                        <li class="{{ mensaje.tags }}">{{ mensaje }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% block contenido %}
+            {% endblock %}
+        </main>
+
+    </div>
+
+</body>
+</html>

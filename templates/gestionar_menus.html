@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+    <div class="encabezado">
+        <h1>Gestión de menús</h1>
+        {% if perms.pedidos.add_menu %}
+            <a class="boton" href="{% url 'crear_menu' %}">Crear menú</a>
+        {% endif %}
+    </div>
+
+    {% if menus %}
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for menu in menus %}
+                        <tr>
+                            <th scope="row">{{ menu.fecha|date:"d/m/Y" }}</th>
+                            <td>{% if menu.publicado %}Publicado{% else %}Borrador{% endif %}</td>
+                            <td>
+                                {% if menu.publicado %}
+                                    <a href="{% url 'menu_publicado' menu.pk %}">Ver menú</a>
+                                {% elif perms.pedidos.change_menu %}
+                                    <div class="acciones">
+                                        <a href="{% url 'editar_menu' menu.pk %}">Editar</a>
+                                        <form method="post" action="{% url 'publicar_menu' menu.pk %}">
+                                            {% csrf_token %}
+                                            <button class="boton-secundario" type="submit">Publicar</button>
+                                        </form>
+                                    </div>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="sin-resultados">Todavía no hay menús registrados.</p>
+    {% endif %}
+{% endblock %}

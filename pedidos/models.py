@@ -1,12 +1,36 @@
 from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
 
+
 class Producto(models.Model):
+
+    CATEGORIAS = [
+        ('inicio', 'Plato de entrada'),
+        ('fondos', 'Plato de fondo'),
+        ('postres', 'Postre'),
+        ('bebidas', 'Bebida'),
+    ]
+
     nombre = models.CharField(max_length=100)
     descripcion = models.CharField(max_length=200, blank=True)
-    precio = models.DecimalField(max_digits=8, decimal_places=2)
+    precio = models.DecimalField(max_digits=8, decimal_places=2, validators=[MinValueValidator(0)])
     activo = models.BooleanField(default=True)
+
+    categoria = models.CharField(
+        max_length=20,
+        choices=CATEGORIAS,
+        default='inicio'
+    )
+
+    imagen = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=Q(precio__gte=0), name='producto_precio_no_negativo'),
+            models.UniqueConstraint(fields=['nombre', 'categoria'], name='producto_nombre_categoria_unico'),
+        ]
 
     def __str__(self):
         return self.nombre
@@ -43,6 +67,7 @@ class DetallePedido(models.Model):
 
 class Historial(models.Model):
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
-    pedido = models.ForeignKey(Pedido, on_delete=models.PROTECT)
+    pedido = models.ForeignKey(Pedido, on_delete=models.PROTECT, null=True, blank=True)
     accion = models.CharField(max_length=30)
+    detalle = models.CharField(max_length=150, blank=True)
     fecha_hora = models.DateTimeField(auto_now_add=True)

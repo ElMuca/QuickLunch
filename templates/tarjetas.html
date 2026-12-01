@@ -1,0 +1,20 @@
+{% load static %}
+
+<div class="contenedor">
+    {% for plato in platos %}
+        <article class="card">
+            {% if plato.imagen %}
+                <img src="{% static plato.imagen %}" class="card-img-top" alt="{{ plato.nombre }}">
+            {% else %}
+                <img src="{% static 'images/sin-foto.jpg' %}" class="card-img-top" alt="">
+            {% endif %}
+            <div class="card-body">
+                <h3>{{ plato.nombre }}</h3>
+                <p>{{ plato.descripcion }}</p>
+                <strong class="precio">${{ plato.precio|floatformat:"-2g" }}</strong>
+            </div>
+        </article>
+    {% empty %}
+        <p class="sin-resultados">No hay productos disponibles.</p>
+    {% endfor %}
+</div>

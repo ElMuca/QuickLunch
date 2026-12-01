@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+    <form class="panel formulario" method="post">
+        <h1>Iniciar sesión</h1>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="boton" type="submit">Ingresar</button>
+    </form>
+{% endblock %}

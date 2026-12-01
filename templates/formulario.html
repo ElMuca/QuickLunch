@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+    <h1>{{ titulo }}</h1>
+    <form class="panel formulario" method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <div class="acciones">
+            <button class="boton" type="submit">Guardar</button>
+            <a href="{% url volver %}">Volver</a>
+        </div>
+    </form>
+{% endblock %}

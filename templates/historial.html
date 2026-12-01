@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+    <h1>Historial</h1>
+    {% if registros %}
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha y hora</th>
+                        <th scope="col">Usuario</th>
+                        <th scope="col">Acción</th>
+                        <th scope="col">Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registro in registros %}
+                        <tr>
+                            <td>{{ registro.fecha_hora|date:"d/m/Y H:i" }}</td>
+                            <td>{{ registro.usuario.get_username }}</td>
+                            <td>{{ registro.accion }}</td>
+                            <td>{{ registro.detalle|default:"—" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="sin-resultados">Todavía no hay operaciones registradas.</p>
+    {% endif %}
+{% endblock %}
