@@ -1,31 +1,45 @@
 {% extends 'base.html' %}
 
+{% block titulo %}Mis pedidos{% endblock %}
+
 {% block contenido %}
-    <h1>Historial</h1>
-    {% if registros %}
-        <div class="tabla">
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">Fecha y hora</th>
-                        <th scope="col">Usuario</th>
-                        <th scope="col">Acción</th>
-                        <th scope="col">Detalle</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for registro in registros %}
-                        <tr>
-                            <td>{{ registro.fecha_hora|date:"d/m/Y H:i" }}</td>
-                            <td>{{ registro.usuario.get_username }}</td>
-                            <td>{{ registro.accion }}</td>
-                            <td>{{ registro.detalle|default:"—" }}</td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+<h1>Mis pedidos</h1>
+<p class="sub">Historial de todos tus pedidos, incluidos los cancelados.</p>
+
+<section class="panel historial">
+    {% if pedidos %}
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Almuerzo</th>
+                <th>Pedido a las</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pedido in pedidos %}
+            <tr>
+                <td>{{ pedido.fecha_servicio|date:"d-m-Y" }}</td>
+                <td>{% for d in pedido.detalles.all %}{{ d.producto.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                <td>{{ pedido.creado_en|time:"H:i" }}</td>
+                <td><span class="estado {{ pedido.estado }}">{{ pedido.get_estado_display }}</span></td>
+                <td>
+                    {% if pedido.cancelable %}
+                    <form method="post" action="{% url 'cancelar_pedido' pedido.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="volver" value="historial">
+                        <button type="submit" class="btn secondary small-btn">Cancelar</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
     {% else %}
-        <p class="sin-resultados">Todavía no hay operaciones registradas.</p>
+    <p class="empty">Aún no has hecho pedidos.</p>
     {% endif %}
+</section>
 {% endblock %}

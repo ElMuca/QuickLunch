@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Menú del día{% endblock %}
+
+{% block contenido %}
+<h1>Menú del día</h1>
+<p class="sub">{{ hoy|date:"l j \d\e F" }} · Revisa las opciones de almuerzo y selecciona tu pedido.</p>
+
+<div class="layout">
+
+    <!-- Almuerzos disponibles -->
+    <section class="panel">
+        <h2>Almuerzos disponibles</h2>
+
+        {% for producto in productos %}
+        <div class="item">
+            <div>
+                <h3>{{ producto.nombre }}</h3>
+                {% if producto.descripcion %}<p>{{ producto.descripcion }}</p>{% endif %}
+                <span class="price">${{ producto.precio|floatformat:"0g" }}</span>
+            </div>
+
+            {% if not pedido %}
+            <form method="post" action="{% url 'crear_pedido' %}">
+                {% csrf_token %}
+                <input type="hidden" name="producto" value="{{ producto.id }}">
+                <button type="submit" class="btn">Pedir</button>
+            </form>
+            {% elif detalle.producto_id == producto.id %}
+            <span class="tag">Tu pedido</span>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p class="empty">Todavía no hay un menú publicado para hoy.</p>
+        {% endfor %}
+    </section>
+
+    <!-- Resumen del pedido -->
+    <aside class="panel">
+        <h2>Mi pedido</h2>
+
+        {% if pedido %}
+            <p class="summary">Almuerzo pedido</p>
+            <p class="selected">{{ detalle.producto.nombre }}</p>
+            <p class="small">Pedido a las {{ pedido.creado_en|time:"H:i" }}</p>
+
+            {% if puede_cancelar %}
+            <form method="post" action="{% url 'cancelar_pedido' pedido.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn secondary">Cancelar pedido</button>
+            </form>
+            {% else %}
+            <p class="small">El plazo para cancelar ya terminó.</p>
+            {% endif %}
+        {% else %}
+            <p class="summary">Almuerzo seleccionado</p>
+            <p class="selected">Todavía no tienes un pedido para hoy.</p>
+        {% endif %}
+
+        <div class="notice">
+            Los pedidos se reciben antes de las 11:00 y
+            se pueden cancelar antes de las 10:30.
+        </div>
+    </aside>
+
+</div>
+{% endblock %}

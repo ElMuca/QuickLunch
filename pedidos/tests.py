@@ -1,116 +1,102 @@
-from django.contrib.auth.models import Group, Permission, User
+"""Pruebas de las funcionalidades críticas (lámina 7 de la presentación).
+
+Se controla la hora parchando `pedidos.services.ahora`, así las pruebas
+no dependen de la hora real en que se ejecutan.
+Ejecutar con:  python manage.py test pedidos
+"""
+from datetime import date, datetime
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
-from django.utils import timezone
 
-from .models import Historial, Menu, Producto
+from . import services
+from .models import Historial, Menu, MenuProducto, Pedido, Producto
+
+TZ = ZoneInfo('America/Santiago')
+DIA = date(2026, 12, 1)
 
 
-class ModuloMenusTests(TestCase):
+def a_las(hora, minuto):
+    return patch('pedidos.services.ahora',
+                 return_value=datetime(DIA.year, DIA.month, DIA.day, hora, minuto, tzinfo=TZ))
+
+
+class BaseQuickLunch(TestCase):
     @classmethod
     def setUpTestData(cls):
-        cls.administrador = User.objects.create_user(username='admin_menus', password='Clave-prueba-123')
-        cls.trabajador = User.objects.create_user(username='trabajador')
-        grupo = Group.objects.create(name='Administradores de menús')
-        permisos = Permission.objects.filter(
-            content_type__app_label='pedidos',
-            codename__in=[
-                'view_producto', 'add_producto', 'change_producto',
-                'view_menu', 'add_menu', 'change_menu', 'view_historial',
-            ],
-        )
-        grupo.permissions.set(permisos)
-        cls.administrador.groups.add(grupo)
+        User = get_user_model()
+        cls.trabajador = User.objects.create_user('trabajador', password='ClaveSegura123')
+        cls.otro = User.objects.create_user('otro', password='ClaveSegura123')
+        cls.producto = Producto.objects.create(nombre='Pastel de choclo', precio=4800)
+        menu = Menu.objects.create(fecha=DIA, publicado=True)
+        MenuProducto.objects.create(menu=menu, producto=cls.producto)
 
-    def test_administrador_crea_edita_y_publica_con_historial(self):
-        respuesta = self.client.post(reverse('login'), {
-            'username': 'admin_menus', 'password': 'Clave-prueba-123',
-        })
-        self.assertRedirects(respuesta, reverse('menus'))
 
-        datos_producto = {'nombre': 'Jugo de naranja', 'precio': '1500', 'categoria': 'bebidas'}
-        respuesta = self.client.post(reverse('agregar_producto'), datos_producto)
-        self.assertRedirects(respuesta, reverse('productos'))
-        producto = Producto.objects.get(nombre='Jugo de naranja')
-        datos_producto['precio'] = '1600'
-        respuesta = self.client.post(reverse('editar_producto', args=[producto.pk]), datos_producto)
-        self.assertRedirects(respuesta, reverse('productos'))
-        producto.refresh_from_db()
-        self.assertEqual(producto.precio, 1600)
+class CreacionPedidoTests(BaseQuickLunch):
+    def test_acepta_pedido_valido_y_rechaza_duplicado(self):
+        with a_las(9, 0):
+            pedido = services.crear_pedido(self.trabajador, self.producto.id)
+            self.assertEqual(pedido.estado, 'activo')
+            self.assertEqual(pedido.detalles.get().producto, self.producto)
 
-        fecha = timezone.localdate()
-        respuesta = self.client.post(reverse('crear_menu'), {
-            'fecha': fecha.isoformat(), 'productos': [producto.pk],
-        })
-        self.assertRedirects(respuesta, reverse('gestionar_menus'))
-        menu = Menu.objects.get(fecha=fecha)
-        self.assertFalse(menu.publicado)
-        self.assertTrue(menu.productos.filter(pk=producto.pk).exists())
+            with self.assertRaises(services.ReglaNegocioError):
+                services.crear_pedido(self.trabajador, self.producto.id)
 
-        respuesta = self.client.post(reverse('publicar_menu', args=[menu.pk]))
-        self.assertRedirects(respuesta, reverse('gestionar_menus'))
-        menu.refresh_from_db()
-        self.assertTrue(menu.publicado)
-        for accion in ['Menú creado', 'Menú publicado']:
-            registro = Historial.objects.get(accion=accion, usuario=self.administrador)
-            self.assertIsNotNone(registro.fecha_hora)
-            self.assertEqual(registro.detalle, fecha.isoformat())
-        self.assertContains(self.client.get(reverse('historial')), 'Menú publicado')
-        self.assertRedirects(self.client.post(reverse('logout')), reverse('login'))
+        self.assertEqual(Pedido.objects.filter(trabajador=self.trabajador).count(), 1)
 
-        self.client.force_login(self.trabajador)
-        self.assertContains(self.client.get(reverse('menus')), producto.nombre)
-        self.assertContains(self.client.get(reverse('bebidas')), producto.nombre)
 
-    def test_producto_rechaza_precio_negativo_nombre_vacio_y_duplicado(self):
-        self.client.force_login(self.administrador)
-        Producto.objects.create(nombre='Ensalada', precio=1000, categoria='inicio')
-        casos = [
-            ({'nombre': 'Sopa', 'precio': '-1'}, 'precio'),
-            ({'nombre': '', 'precio': '1000'}, 'nombre'),
-            ({'nombre': '  ensalada  ', 'precio': '1500'}, 'nombre'),
-        ]
-        for datos, campo in casos:
-            with self.subTest(datos=datos):
-                datos['categoria'] = 'inicio'
-                respuesta = self.client.post(reverse('agregar_producto'), datos)
-                self.assertEqual(respuesta.status_code, 200)
-                self.assertIn(campo, respuesta.context['form'].errors)
-        self.assertEqual(Producto.objects.count(), 1)
+class HorarioPedidoTests(BaseQuickLunch):
+    def test_permite_crear_a_las_1059(self):
+        with a_las(10, 59):
+            pedido = services.crear_pedido(self.trabajador, self.producto.id)
+        self.assertEqual(pedido.estado, 'activo')
 
-    def test_restringe_al_trabajador_y_rechaza_productos_deshabilitados(self):
-        disponible = Producto.objects.create(nombre='Agua', precio=800, categoria='bebidas')
-        deshabilitado = Producto.objects.create(nombre='Limonada', precio=1000, categoria='bebidas')
-        borrador = Menu.objects.create(fecha='2026-11-20')
-        borrador.productos.add(deshabilitado)
+    def test_rechaza_crear_a_las_1100(self):
+        with a_las(11, 0):
+            with self.assertRaises(services.ReglaNegocioError):
+                services.crear_pedido(self.trabajador, self.producto.id)
+        self.assertFalse(Pedido.objects.exists())
 
-        self.client.force_login(self.trabajador)
-        self.assertEqual(self.client.get(reverse('menu_publicado', args=[borrador.pk])).status_code, 404)
-        self.assertEqual(self.client.post(reverse('crear_menu')).status_code, 403)
-        self.assertEqual(self.client.post(reverse('agregar_producto')).status_code, 403)
-        self.assertEqual(self.client.post(reverse('deshabilitar_producto', args=[disponible.pk])).status_code, 403)
-        self.assertEqual(self.client.get(reverse('historial')).status_code, 403)
 
-        self.client.force_login(self.administrador)
-        self.assertRedirects(
-            self.client.post(reverse('deshabilitar_producto', args=[deshabilitado.pk])),
-            reverse('productos'),
-        )
-        deshabilitado.refresh_from_db()
-        self.assertFalse(deshabilitado.activo)
-        respuesta = self.client.post(reverse('crear_menu'), {
-            'fecha': '2026-11-21', 'productos': [disponible.pk, deshabilitado.pk],
-        })
-        self.assertIn('productos', respuesta.context['form'].errors)
-        self.assertFalse(Menu.objects.filter(fecha='2026-11-21').exists())
-        self.client.post(reverse('publicar_menu', args=[borrador.pk]))
-        borrador.refresh_from_db()
-        self.assertFalse(borrador.publicado)
+class CancelacionPedidoTests(BaseQuickLunch):
+    def test_permite_cancelar_a_las_1029_y_conserva_historial(self):
+        with a_las(9, 0):
+            pedido = services.crear_pedido(self.trabajador, self.producto.id)
+        with a_las(10, 29):
+            services.cancelar_pedido(self.trabajador, pedido.id)
 
-        respuesta = self.client.post(reverse('editar_menu', args=[borrador.pk]), {
-            'fecha': '2026-11-20', 'productos': [disponible.pk],
-        })
-        self.assertRedirects(respuesta, reverse('gestionar_menus'))
-        self.assertEqual(list(borrador.productos.all()), [disponible])
-        self.client.force_login(self.trabajador)
-        self.assertNotContains(self.client.get(reverse('bebidas')), deshabilitado.nombre)
+        pedido.refresh_from_db()
+        self.assertEqual(pedido.estado, 'cancelado')  # sigue existiendo
+        acciones = list(Historial.objects.filter(pedido=pedido)
+                        .order_by('fecha_hora', 'id').values_list('accion', flat=True))
+        self.assertEqual(acciones, ['creado', 'cancelado'])
+
+    def test_rechaza_cancelar_a_las_1030(self):
+        with a_las(9, 0):
+            pedido = services.crear_pedido(self.trabajador, self.producto.id)
+        with a_las(10, 30):
+            with self.assertRaises(services.ReglaNegocioError):
+                services.cancelar_pedido(self.trabajador, pedido.id)
+
+        pedido.refresh_from_db()
+        self.assertEqual(pedido.estado, 'activo')
+
+
+class ControlAccesoTests(BaseQuickLunch):
+    """Extra (riesgo de la lámina 6): un trabajador no puede cancelar pedidos ajenos."""
+
+    def test_no_cancela_pedido_ajeno(self):
+        with a_las(9, 0):
+            pedido = services.crear_pedido(self.trabajador, self.producto.id)
+            self.client.force_login(self.otro)
+            self.client.post(reverse('cancelar_pedido', args=[pedido.id]))
+
+        pedido.refresh_from_db()
+        self.assertEqual(pedido.estado, 'activo')
+
+    def test_menu_requiere_login(self):
+        respuesta = self.client.get(reverse('index'))
+        self.assertRedirects(respuesta, f"{reverse('login')}?next=/", fetch_redirect_response=False)

@@ -66,6 +66,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'pedidos.context_processors.modo_demo',
             ],
         },
     },
@@ -107,15 +108,13 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-LOGIN_URL = 'login'
-
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
 LANGUAGE_CODE = 'es-cl'
 
-TIME_ZONE = 'America/Santiago'
+TIME_ZONE = 'America/Santiago'  # las reglas de 10:30 y 11:00 usan la hora de Chile
 
 USE_I18N = True
 
@@ -126,6 +125,15 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# Autenticación
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'index'
+LOGOUT_REDIRECT_URL = 'login'
+
+# Modo demo: simula la hora del sistema para presentar fuera del horario real.
+# Ejemplo: QUICKLUNCH_HORA_DEMO = '10:15'   ·   None = usar la hora real
+QUICKLUNCH_HORA_DEMO = '10:15'
 
 STATICFILES_DIRS = [
     STATIC_DIR,
