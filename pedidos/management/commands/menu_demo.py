@@ -1,7 +1,6 @@
-"""Carga productos de ejemplo y publica el menú de hoy.
+# Carga productos de ejemplo y publica el menú de hoy.
+# Uso:  python manage.py menu_demo
 
-Uso:  python manage.py menu_demo
-"""
 from django.core.management.base import BaseCommand
 
 from pedidos.models import Menu, MenuProducto, Producto

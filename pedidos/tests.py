@@ -1,9 +1,6 @@
-"""Pruebas de las funcionalidades críticas (lámina 7 de la presentación).
+# Pruebas de las funcionalidades críticas.
+# Ejecutar con:  python manage.py test pedidos
 
-Se controla la hora parchando `pedidos.services.ahora`, así las pruebas
-no dependen de la hora real en que se ejecutan.
-Ejecutar con:  python manage.py test pedidos
-"""
 from datetime import date, datetime
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
