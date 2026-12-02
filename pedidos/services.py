@@ -1,8 +1,3 @@
-"""Reglas de negocio de QuickLunch.
-
-Toda la lógica de pedidos vive aquí para que las vistas queden simples
-y las pruebas puedan controlar la hora parchando la función `ahora()`.
-"""
 from datetime import time
 
 from django.conf import settings
