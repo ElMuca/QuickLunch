@@ -1,0 +1,5 @@
+# QuickLunch · dependencias de Python
+# Instalar con:  python -m pip install -r requirements.txt
+# Base de datos: MariaDB 10.11 o MySQL (por ejemplo, la de XAMPP)
+Django==6.1.2
+PyMySQL>=1.1,<2
