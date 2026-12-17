@@ -16,3 +16,6 @@ venv/
 # Archivos temporales
 .vscode/
 .idea/
+
+# Instancia aislada utilizada para verificar MariaDB (no contiene datos reales).
+.mariadb-verificacion/

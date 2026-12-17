@@ -1,6 +1,8 @@
+"""Contexto compartido que permite identificar el horario simulado."""
+
 from .services import hora_demo
 
 
-def modo_demo(request):
-    """Permite mostrar un aviso en todas las páginas cuando la hora es simulada."""
+def modo_demo(request) -> dict:
+    """Permite mostrar un aviso cuando la hora es simulada."""
     return {'hora_demo': hora_demo()}

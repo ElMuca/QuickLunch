@@ -24,7 +24,9 @@ STATIC_DIR = os.path.join(BASE_DIR, 'static')
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-_92$!r9@+#%9p!--3l)%ni$95u+cm&dyx1&lm*x7#il%(g4u=s'
+SECRET_KEY = os.environ.get(
+    'QUICKLUNCH_SECRET_KEY', 'django-insecure-solo-desarrollo-local-quicklunch',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -80,12 +82,12 @@ WSGI_APPLICATION = 'quicklunch.wsgi.application'
 
 DATABASES = {
     'default': {
-    'ENGINE': 'django.db.backends.mysql',
-    'NAME': 'QuickLunch',
-    'USER': 'root',
-    'PASSWORD': '',
-    'HOST': 'localhost',
-    'PORT': '3306',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': os.environ.get('QUICKLUNCH_DB_NAME', 'QuickLunch'),
+        'USER': os.environ.get('QUICKLUNCH_DB_USER', 'root'),
+        'PASSWORD': os.environ.get('QUICKLUNCH_DB_PASSWORD', ''),
+        'HOST': os.environ.get('QUICKLUNCH_DB_HOST', 'localhost'),
+        'PORT': os.environ.get('QUICKLUNCH_DB_PORT', '3306'),
     }
 }
 
