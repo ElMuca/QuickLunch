@@ -1,0 +1,42 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261216192539
+Nombre de usuario: LAPTOP-FU4VPH6C\CodexSandboxOffline
+Usuario RunAs: LAPTOP-FU4VPH6C\CodexSandboxOffline
+Nombre de la configuración: 
+Máquina: LAPTOP-FU4VPH6C (Microsoft Windows NT 10.0.22631.0)
+Aplicación host: C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verificar.ps1 -Python .\.venv\Scripts\python.exe
+Id. de proceso: 19724
+PSVersion: 5.1.22621.6133
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.6133
+BuildVersion: 10.0.22621.6133
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+python manage.py check
+
+Código de salida: 0
+python manage.py makemigrations --check --dry-run
+
+Código de salida: 0
+python manage.py migrate --noinput
+
+Código de salida: 0
+python manage.py menu_demo
+
+Código de salida: 0
+python manage.py test pedidos --noinput
+
+Código de salida: 0
+python manage.py shell -c exec(open('scripts/registrar_evidencias.py', encoding='utf-8-sig').read())
+
+Código de salida: 0
+Verificación completa. Base conservada: quicklunch_verificacion_d61445b3
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261216192553
+**********************

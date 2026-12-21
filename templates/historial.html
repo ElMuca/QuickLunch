@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mis pedidos{% endblock %}
+
+{% block contenido %}
+<h1>Mis pedidos</h1>
+<p class="sub">Historial de todos tus pedidos, incluidos los cancelados.</p>
+
+<section class="panel historial">
+    {% if pedidos %}
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Almuerzo</th>
+                <th>Pedido a las</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pedido in pedidos %}
+            <tr>
+                <td>{{ pedido.fecha_servicio|date:"d-m-Y" }}</td>
+                <td>{% for d in pedido.detalles.all %}{{ d.producto.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                <td>{{ pedido.creado_en|time:"H:i" }}</td>
+                <td><span class="estado {{ pedido.estado }}">{{ pedido.get_estado_display }}</span></td>
+                <td>
+                    {% if pedido.cancelable %}
+                    <form method="post" action="{% url 'cancelar_pedido' pedido.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="volver" value="historial">
+                        <button type="submit" class="btn secondary small-btn">Cancelar</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Aún no has hecho pedidos.</p>
+    {% endif %}
+</section>
+{% endblock %}

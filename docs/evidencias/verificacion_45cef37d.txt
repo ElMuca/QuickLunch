@@ -1,0 +1,170 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261216192823
+Nombre de usuario: LAPTOP-FU4VPH6C\CodexSandboxOffline
+Usuario RunAs: LAPTOP-FU4VPH6C\CodexSandboxOffline
+Nombre de la configuración: 
+Máquina: LAPTOP-FU4VPH6C (Microsoft Windows NT 10.0.22631.0)
+Aplicación host: C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verificar.ps1 -Python .\.venv\Scripts\python.exe
+Id. de proceso: 19648
+PSVersion: 5.1.22621.6133
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.6133
+BuildVersion: 10.0.22621.6133
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Servidor: 10.11.19-MariaDB
+Base nueva y vacía: quicklunch_verificacion_45cef37d
+python manage.py check
+System check identified some issues:
+System.Management.Automation.RemoteException
+WARNINGS:
+pedidos.Pedido: (models.W036) MariaDB does not support unique constraints with conditions.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+System.Management.Automation.RemoteException
+System check identified 1 issue (0 silenced).
+Código de salida: 0
+python manage.py makemigrations --check --dry-run
+System check identified some issues:
+System.Management.Automation.RemoteException
+WARNINGS:
+pedidos.Pedido: (models.W036) MariaDB does not support unique constraints with conditions.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+No changes detected
+Código de salida: 0
+python manage.py migrate --noinput
+System check identified some issues:
+System.Management.Automation.RemoteException
+WARNINGS:
+pedidos.Pedido: (models.W036) MariaDB does not support unique constraints with conditions.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, pedidos, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying pedidos.0001_initial... OK
+  Applying pedidos.0002_producto_categoria_producto_imagen... OK
+  Applying pedidos.0003_modulo_menus... OK
+  Applying sessions.0001_initial... OK
+Código de salida: 0
+python manage.py menu_demo
+System check identified some issues:
+System.Management.Automation.RemoteException
+WARNINGS:
+pedidos.Pedido: (models.W036) MariaDB does not support unique constraints with conditions.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+Menú del 2026-12-16 publicado con 3 productos activos.
+Código de salida: 0
+python manage.py test pedidos --noinput
+Creating test database for alias 'default'...
+System.Management.Automation.RemoteException
+System check identified some issues:
+System.Management.Automation.RemoteException
+WARNINGS:
+pedidos.Pedido: (models.W036) MariaDB does not support unique constraints with conditions.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+System.Management.Automation.RemoteException
+System check identified 1 issue (0 silenced).
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 6.783s
+System.Management.Automation.RemoteException
+OK
+Destroying test database for alias 'default'...
+System.Management.Automation.RemoteException
+Found 23 test(s).
+Código de salida: 0
+python manage.py shell -c exec(open('scripts/registrar_evidencias.py', encoding='utf-8-sig').read())
+18 objects imported automatically (use -v 2 for details).
+
+CREATE TABLE `pedidos_detallepedido` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `cantidad` int(10) unsigned NOT NULL CHECK (`cantidad` >= 0),
+  `pedido_id` bigint(20) NOT NULL,
+  `producto_id` bigint(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `pedidos_detallepedido_pedido_id_37ae55c6_fk_pedidos_pedido_id` (`pedido_id`),
+  KEY `pedidos_detallepedid_producto_id_fb78018a_fk_pedidos_p` (`producto_id`),
+  CONSTRAINT `pedidos_detallepedid_producto_id_fb78018a_fk_pedidos_p` FOREIGN KEY (`producto_id`) REFERENCES `pedidos_producto` (`id`),
+  CONSTRAINT `pedidos_detallepedido_pedido_id_37ae55c6_fk_pedidos_pedido_id` FOREIGN KEY (`pedido_id`) REFERENCES `pedidos_pedido` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+CREATE TABLE `pedidos_historial` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `accion` varchar(30) NOT NULL,
+  `fecha_hora` datetime(6) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `pedido_id` bigint(20) DEFAULT NULL,
+  `detalle` varchar(150) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `pedidos_historial_usuario_id_075d9d2f_fk_auth_user_id` (`usuario_id`),
+  KEY `pedidos_historial_pedido_id_c5e38f91_fk_pedidos_pedido_id` (`pedido_id`),
+  CONSTRAINT `pedidos_historial_pedido_id_c5e38f91_fk_pedidos_pedido_id` FOREIGN KEY (`pedido_id`) REFERENCES `pedidos_pedido` (`id`),
+  CONSTRAINT `pedidos_historial_usuario_id_075d9d2f_fk_auth_user_id` FOREIGN KEY (`usuario_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+CREATE TABLE `pedidos_menu` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `fecha` date NOT NULL,
+  `publicado` tinyint(1) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `fecha` (`fecha`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+CREATE TABLE `pedidos_menuproducto` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `menu_id` bigint(20) NOT NULL,
+  `producto_id` bigint(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `menu_producto_unico` (`menu_id`,`producto_id`),
+  KEY `pedidos_menuproducto_producto_id_3d573de0_fk_pedidos_producto_id` (`producto_id`),
+  CONSTRAINT `pedidos_menuproducto_menu_id_8963c2af_fk_pedidos_menu_id` FOREIGN KEY (`menu_id`) REFERENCES `pedidos_menu` (`id`),
+  CONSTRAINT `pedidos_menuproducto_producto_id_3d573de0_fk_pedidos_producto_id` FOREIGN KEY (`producto_id`) REFERENCES `pedidos_producto` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+CREATE TABLE `pedidos_pedido` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `fecha_servicio` date NOT NULL,
+  `creado_en` datetime(6) NOT NULL,
+  `estado` varchar(10) NOT NULL,
+  `trabajador_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `pedidos_pedido_trabajador_id_684f295c_fk_auth_user_id` (`trabajador_id`),
+  CONSTRAINT `pedidos_pedido_trabajador_id_684f295c_fk_auth_user_id` FOREIGN KEY (`trabajador_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+CREATE TABLE `pedidos_producto` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(100) NOT NULL,
+  `descripcion` varchar(200) NOT NULL,
+  `precio` decimal(8,2) NOT NULL,
+  `activo` tinyint(1) NOT NULL,
+  `categoria` varchar(20) NOT NULL,
+  `imagen` varchar(200) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `producto_nombre_categoria_unico` (`nombre`,`categoria`),
+  CONSTRAINT `producto_precio_no_negativo` CHECK (`precio` >= 0)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+ANTES: {"id": 1, "trabajador_id": 1, "fecha_servicio": "2026-12-16", "creado_en": "2026-12-16 22:28:37.883214+00:00", "estado": "activo"}
+DESPUÉS: {"id": 1, "trabajador_id": 1, "fecha_servicio": "2026-12-16", "creado_en": "2026-12-16 22:28:37.883214+00:00", "estado": "cancelado"}
+AUDITORÍA: [{"id": 1, "usuario_id": 1, "pedido_id": 1, "accion": "creado", "detalle": "Pedido creado con un almuerzo del menú del día.", "fecha_hora": "2026-12-16 22:28:37.884212+00:00"}, {"id": 2, "usuario_id": 1, "pedido_id": 1, "accion": "cancelado", "detalle": "Pedido cancelado por su propietario antes del límite.", "fecha_hora": "2026-12-16 22:28:37.887730+00:00"}]
+Código de salida: 0
+Verificación completa. Base conservada: quicklunch_verificacion_45cef37d
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261216192838
+**********************

@@ -1,0 +1,20 @@
+python.exe : System check identified some issues:
+En línea: 28 Carácter: 1
++ & ..\..\.venv\Scripts\python.exe verificar_antes.py makemigrations -- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (System check identified some issues::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+WARNINGS:
+pedidos.Pedido: (models.W036) MariaDB does not support unique constraints with conditions.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+Migrations for 'pedidos':
+  pedidos\migrations\0004_remove_producto_producto_precio_no_negativo_and_more.py
+    - Remove constraint producto_precio_no_negativo from model producto
+    - Remove constraint producto_nombre_categoria_unico from model producto
+    - Remove field detalle from historial
+    ~ Alter field pedido on historial
+    ~ Alter field precio on producto
+    - Remove field categoria from producto
+    - Remove field imagen from producto

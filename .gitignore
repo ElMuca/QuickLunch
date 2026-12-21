@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Entorno virtual
+venv/
+.venv/
+
+# Variables privadas
+.env
+.env.*
+
+# Base de datos local
+*.sqlite3
+
+# Archivos temporales
+.vscode/
+.idea/
+
+# Instancia aislada utilizada para verificar MariaDB (no contiene datos reales).
+.mariadb-verificacion/

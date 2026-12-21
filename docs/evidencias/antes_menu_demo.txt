@@ -1,0 +1,216 @@
+python.exe : System check identified some issues:
+En línea: 32 Carácter: 1
++ & ..\..\.venv\Scripts\python.exe verificar_antes.py menu_demo *> ../. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (System check identified some issues::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+WARNINGS:
+pedidos.Pedido: (models.W036) MariaDB does not support unique constraints with conditions.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+Traceback (most recent call last):
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\query.py", line 
+1070, in get_or_create
+    return self.get(**kwargs), False
+           ~~~~~~~~^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\query.py", line 
+722, in get
+    raise self.model.DoesNotExist(
+        "%s matching query does not exist." % self.model._meta.object_name
+    )
+pedidos.models.Producto.DoesNotExist: Producto matching query does not exist.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\backends\utils.py", 
+line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File 
+"C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\backends\mysql\base.py", line 
+78, in execute
+    return self.cursor.execute(query, args)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\cursors.py", line 170, in 
+execute
+    result = self._query(query)
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\cursors.py", line 335, in 
+_query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\connections.py", line 
+591, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\connections.py", line 
+867, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\connections.py", line 
+1300, in read
+    first_packet = self.connection._read_packet()
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\connections.py", line 
+820, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\protocol.py", line 219, 
+in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\err.py", line 154, in 
+raise_mysql_exception
+    raise errorclass(errno, errval, sqlstate=sqlstate)
+pymysql.err.OperationalError: (1364, "Field 'categoria' doesn't have a default value")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.mariadb-verificacion\antes\verificar_antes.py", line 7, 
+in <module>
+    execute_from_command_line(['manage.py', *sys.argv[1:]])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\core\management\__init__.py", 
+line 443, in execute_from_command_line
+    utility.execute()
+    ~~~~~~~~~~~~~~~^^
+  File 
+"C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\core\management\__init__.py", 
+line 437, in execute
+    self.fetch_command(subcommand).run_from_argv(self.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\core\management\base.py", 
+line 422, in run_from_argv
+    self.execute(*args, **cmd_options)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\core\management\base.py", 
+line 466, in execute
+    output = self.handle(*args, **options)
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.mariadb-verificacion\antes\pedidos\management\commands\me
+nu_demo.py", line 27, in handle
+    producto, _ = Producto.objects.get_or_create(
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        nombre=nombre, defaults={'descripcion': descripcion, 'precio': precio})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\manager.py", 
+line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\query.py", line 
+1077, in get_or_create
+    return self.create(**params), True
+           ~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\query.py", line 
+752, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\base.py", line 
+904, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\base.py", line 
+996, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\base.py", line 
+1201, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, insert_fields, returning_fields, raw
+    )
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\base.py", line 
+1253, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\manager.py", 
+line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\query.py", line 
+2166, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\models\sql\compiler.py", line 
+1954, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\backends\utils.py", 
+line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\backends\utils.py", 
+line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\backends\utils.py", 
+line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\backends\utils.py", 
+line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\utils.py", line 94, in 
+__exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\backends\utils.py", 
+line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File 
+"C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\django\db\backends\mysql\base.py", line 
+78, in execute
+    return self.cursor.execute(query, args)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\cursors.py", line 170, in 
+execute
+    result = self._query(query)
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\cursors.py", line 335, in 
+_query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\connections.py", line 
+591, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\connections.py", line 
+867, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\connections.py", line 
+1300, in read
+    first_packet = self.connection._read_packet()
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\connections.py", line 
+820, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\protocol.py", line 219, 
+in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\aguil\OneDrive\Documentos\GitHub\QuickLunch\.venv\Lib\site-packages\pymysql\err.py", line 154, in 
+raise_mysql_exception
+    raise errorclass(errno, errval, sqlstate=sqlstate)
+django.db.utils.OperationalError: (1364, "Field 'categoria' doesn't have a default value")
