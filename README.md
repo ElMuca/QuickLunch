@@ -125,14 +125,4 @@ cancelarlo, con su auditoría. El registro queda en `docs/evidencias/`.
 No imprime las credenciales. Cada ejecución conserva una base nueva; su limpieza
 posterior corresponde al administrador tras revisar las evidencias.
 
-## Documentación
 
-- [Informe técnico y flujo de cancelación](docs/informe_tecnico.md).
-- [Diccionario de datos](docs/diccionario_datos.md).
-- [Resultados reales antes y después](docs/resultados.md).
-- [Declaración del uso de IA y pendientes de autoría](docs/uso_ia.md).
-
-No se encontró el documento original de buenas prácticas del profesor; se
-aplicaron los criterios PEP 8 y PEP 257 enumerados en la solicitud. No se
-proporcionó una bitácora de contribuciones individuales; debe completarla el
-equipo con sus datos reales.
